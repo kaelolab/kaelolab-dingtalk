@@ -1,0 +1,195 @@
+﻿{
+  "id": "kaelolab-dingtalk",
+  "name": "KaeloLab DingTalk Channel",
+  "version": "2.0.6",
+  "description": "KaeloLab DingTalk (钉钉) messaging channel via Stream mode with AI Card streaming",
+  "author": "Kaelo Team",
+  "main": "index.ts",
+  "channels": [
+    "kaelolab-dingtalk"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "channelConfigs": {
+    "kaelolab-dingtalk": {
+      "label": "KaeloLab DingTalk",
+      "description": "钉钉企业内部机器人，使用 Stream 模式，无需公网 IP，支持 AI Card 流式响应。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "defaultAccount": {
+            "type": "string"
+          },
+          "clientId": {
+            "anyOf": [
+              { "type": "string" },
+              { "type": "number" }
+            ]
+          },
+          "clientSecret": {
+            "anyOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": ["env", "file", "exec"]
+                  },
+                  "provider": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": ["source", "provider", "id"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "dmPolicy": {
+            "default": "open",
+            "type": "string",
+            "enum": ["open", "pairing", "allowlist"]
+          },
+          "allowFrom": {
+            "type": "array",
+            "items": {
+              "anyOf": [{ "type": "string" }, { "type": "number" }]
+            }
+          },
+          "groupPolicy": {
+            "default": "open",
+            "type": "string",
+            "enum": ["open", "allowlist", "disabled"]
+          },
+          "groupAllowFrom": {
+            "type": "array",
+            "items": {
+              "anyOf": [{ "type": "string" }, { "type": "number" }]
+            }
+          },
+          "requireMention": {
+            "default": true,
+            "type": "boolean"
+          },
+          "groups": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "requireMention": { "type": "boolean" },
+                "enabled": { "type": "boolean" },
+                "allowFrom": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [{ "type": "string" }, { "type": "number" }]
+                  }
+                },
+                "systemPrompt": { "type": "string" },
+                "groupSessionScope": {
+                  "type": "string",
+                  "enum": ["group", "group_sender"]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "separateSessionByConversation": {
+            "default": true,
+            "type": "boolean"
+          },
+          "sharedMemoryAcrossConversations": {
+            "default": false,
+            "type": "boolean"
+          },
+          "groupSessionScope": {
+            "default": "group",
+            "type": "string",
+            "enum": ["group", "group_sender"]
+          },
+          "asyncMode": {
+            "type": "boolean"
+          },
+          "ackText": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "debug": {
+            "type": "boolean"
+          },
+          "accounts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "name": { "type": "string" },
+                "clientId": {
+                  "anyOf": [{ "type": "string" }, { "type": "number" }]
+                },
+                "clientSecret": {
+                  "anyOf": [
+                    { "type": "string" },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "source": { "type": "string", "enum": ["env", "file", "exec"] },
+                        "provider": { "type": "string", "minLength": 1 },
+                        "id": { "type": "string", "minLength": 1 }
+                      },
+                      "required": ["source", "provider", "id"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "uiHints": {
+        "channels.kaelolab-dingtalk.clientId": {
+          "label": "Client ID (AppKey)",
+          "help": "钉钉应用的 AppKey / Client ID",
+          "sensitive": true
+        },
+        "channels.kaelolab-dingtalk.clientSecret": {
+          "label": "Client Secret (AppSecret)",
+          "help": "钉钉应用的 AppSecret / Client Secret",
+          "sensitive": true
+        },
+        "channels.kaelolab-dingtalk.dmPolicy": {
+          "label": "DM Policy",
+          "help": "单聊策略：open（开放）、pairing（配对）、allowlist（白名单）"
+        },
+        "channels.kaelolab-dingtalk.groupPolicy": {
+          "label": "Group Policy",
+          "help": "群聊策略：open（开放）、allowlist（白名单）、disabled（禁用）"
+        },
+        "channels.kaelolab-dingtalk.requireMention": {
+          "label": "Require @Mention",
+          "help": "群聊中是否需要 @机器人 才响应"
+        },
+        "channels.kaelolab-dingtalk.debug": {
+          "label": "Debug Mode",
+          "help": "启用调试日志",
+          "advanced": true
+        }
+      }
+    }
+  }
+}
+
